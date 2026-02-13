@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gospel Study Journal — Come, Follow Me 2026</title>
+<meta name="description" content="A daily study journal for Come, Follow Me 2026 — Old Testament. Record Sunday lessons, personal reflections, promptings, and family discussions.">
+<meta name="theme-color" content="#9B6B3D">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF8F5; --surface: #FFFFFF; --surface-alt: #F5F1EC; --border: #E8E2D9;
+  --text: #2C2418; --text-sec: #8B7D6B; --text-mut: #B5A898; --accent: #6B5D4F;
+  --hl: #9B6B3D; --hl-light: #F5E6D8; --sunday: #8B6914; --sunday-bg: #FFF8E7;
+  --prompt-bg: #F0EDE8; --shadow: 0 1px 3px rgba(44,36,24,0.06);
+  --lines: repeating-linear-gradient(0deg, transparent, transparent 27px, #F0EBE4 28px);
+}
+[data-theme="dark"] {
+  --bg: #1A1814; --surface: #242019; --surface-alt: #2E2A22; --border: #3D3729;
+  --text: #E8E0D4; --text-sec: #A99E8F; --text-mut: #6B6156; --accent: #C8B89A;
+  --hl: #D4A06A; --hl-light: #3D3020; --sunday: #E8C864; --sunday-bg: #2A2510;
+  --prompt-bg: #2A2620; --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --lines: repeating-linear-gradient(0deg, transparent, transparent 27px, #2A2620 28px);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+::selection { background: var(--hl-light); }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; display: flex; flex-direction: column;
+  transition: background 0.35s, color 0.35s;
+}
+textarea, input { font-family: 'Crimson Pro', Georgia, serif; }
+textarea:focus, input:focus { outline: none; }
+textarea { resize: vertical; }
+a { color: var(--hl); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Typography ── */
+.font-display { font-family: 'Cormorant Garamond', serif; }
+.font-ui { font-family: 'DM Sans', sans-serif; }
+.label {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--text-mut); font-family: 'DM Sans', sans-serif;
+  margin-bottom: 4px; font-weight: 500;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px; margin-bottom: 14px;
+  box-shadow: var(--shadow); transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 2px 8px rgba(44,36,24,0.1); }
+
+/* ── Journal textarea ── */
+.journal-ta {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-size: 15px; line-height: 28px; padding: 12px 0;
+  background-image: var(--lines); background-position: 0 11px;
+  min-height: 84px;
+}
+.journal-ta::placeholder { color: var(--text-mut); font-style: italic; }
+
+/* ── Buttons ── */
+.icon-btn {
+  background: none; border: 1px solid var(--border); cursor: pointer;
+  color: var(--text-sec); width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.icon-btn:hover { color: var(--text); border-color: var(--accent); background: var(--surface-alt); }
+.nav-btn {
+  background: none; border: none; cursor: pointer; color: var(--text-sec);
+  padding: 8px 14px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  font-family: 'DM Sans', sans-serif; transition: all 0.2s; border-radius: 6px;
+}
+.nav-btn:hover { color: var(--text); background: var(--surface-alt); }
+.nav-btn.active { color: var(--hl); background: var(--hl-light); font-weight: 500; }
+
+/* ── Tags ── */
+.tag {
+  display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px;
+  font-family: 'DM Sans', sans-serif; background: var(--surface-alt);
+  color: var(--text-sec); border: 1px solid var(--border);
+  margin-right: 6px; margin-bottom: 4px; cursor: pointer; transition: all 0.2s;
+}
+.tag:hover, .tag.active { background: var(--hl-light); color: var(--hl); border-color: var(--hl); }
+
+/* ── Mood buttons ── */
+.mood-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--border);
+  background: var(--surface); cursor: pointer; font-size: 18px;
+  display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.mood-btn:hover, .mood-btn.selected { border-color: var(--hl); transform: scale(1.15); }
+
+/* ── Week rows ── */
+.week-row {
+  display: flex; align-items: center; padding: 12px 16px; border-radius: 10px;
+  cursor: pointer; transition: all 0.15s; margin-bottom: 2px; border: 1px solid transparent;
+}
+.week-row:hover { background: var(--surface-alt); border-color: var(--border); }
+.week-row.current { background: var(--hl-light); border-color: rgba(155,107,61,0.25); }
+
+/* ── Resource link ── */
+.res-link {
+  display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 8px;
+  color: var(--hl); font-size: 13px; font-family: 'DM Sans', sans-serif;
+  transition: all 0.15s; border: 1px solid transparent;
+}
+.res-link:hover { background: var(--hl-light); border-color: rgba(155,107,61,0.18); text-decoration: none; }
+
+/* ── Sidebar ── */
+.sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 90; display: none; }
+.sidebar-overlay.show { display: block; }
+.sidebar {
+  position: fixed; left: 0; top: 0; bottom: 0; width: 280px; background: var(--surface);
+  z-index: 100; border-right: 1px solid var(--border); padding: 24px 20px;
+  overflow-y: auto; transform: translateX(-100%); transition: transform 0.25s ease;
+}
+.sidebar.open { transform: translateX(0); }
+
+/* ── Animations ── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.slide-up { animation: slideUp 0.4s ease forwards; }
+
+/* ── Toast ── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  background: var(--hl); color: #fff; padding: 10px 24px; border-radius: 24px;
+  font-size: 13px; font-family: 'DM Sans', sans-serif; z-index: 200;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2); opacity: 0; pointer-events: none;
+  transition: opacity 0.3s;
+}
+.toast.show { opacity: 1; }
+
+/* ── Layout ── */
+header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--surface); }
+nav { display: flex; gap: 4px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; }
+main { flex: 1; padding: 20px; max-width: 720px; margin: 0 auto; width: 100%; }
+footer { padding: 16px 20px; border-top: 1px solid var(--border); text-align: center; color: var(--text-mut); font-size: 12px; font-family: 'DM Sans', sans-serif; }
+
+.sunday-card { border: 1px solid rgba(139,105,20,0.25) !important; background: var(--sunday-bg) !important; }
+.prompt-card { background: var(--prompt-bg) !important; border-style: dashed !important; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .card { padding: 16px 18px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .hide-mobile { display: none !important; }
+  header h1 { font-size: 18px !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar overlay -->
+<div id="sidebarOverlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+    <span class="font-display" style="font-size:18px;font-weight:600">Menu</span>
+    <button class="icon-btn" onclick="toggleSidebar()" style="border:none;width:32px;height:32px">✕</button>
+  </div>
+  <div id="sidebarNav"></div>
+  <div style="border-top:1px solid var(--border);margin:16px 0;padding-top:16px">
+    <div class="label" style="margin-bottom:12px">Resources</div>
+    <a href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026?lang=eng" target="_blank" class="res-link">🔗 2026 CFM Manual</a>
+    <a href="https://www.churchofjesuschrist.org/study/come-follow-me?lang=eng" target="_blank" class="res-link">🔗 Come, Follow Me</a>
+    <a href="https://www.churchofjesuschrist.org/study?lang=eng&platform=web" target="_blank" class="res-link">🔗 Gospel Library</a>
+    <a href="https://www.churchofjesuschrist.org/study/video/insights-from-the-apostles?lang=eng" target="_blank" class="res-link">🔗 Insights from Apostles</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="icon-btn" onclick="toggleSidebar()" style="border:none">☰</button>
+    <div>
+      <h1 id="headerTitle" class="font-display" style="font-size:20px;font-weight:500;line-height:1.2;letter-spacing:-0.5px">Gospel Study Journal</h1>
+      <div class="font-ui" style="font-size:11px;color:var(--text-mut);letter-spacing:0.5px">Come, Follow Me 2026 · Old Testament</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:6px">
+    <button class="icon-btn" onclick="toggleSearch()" title="Search">🔍</button>
+    <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme" id="themeBtn">☀</button>
+  </div>
+</header>
+
+<!-- Search bar -->
+<div id="searchBar" style="display:none;padding:12px 20px;background:var(--surface-alt);border-bottom:1px solid var(--border)">
+  <input id="searchInput" type="text" placeholder="Search your journal entries…" oninput="doSearch()" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px">
+  <div id="searchResults" style="margin-top:8px"></div>
+</div>
+
+<!-- Nav tabs -->
+<nav id="navTabs"></nav>
+
+<!-- Main content -->
+<main id="mainContent"></main>
+
+<!-- Footer -->
+<footer>Gospel Study Journal — Come, Follow Me 2026 · Old Testament</footer>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+const CFM = [
+  {w:1,d:"Dec 29 – Jan 4",t:"The First Testament of Jesus Christ",s:"Introduction to the Old Testament"},
+  {w:2,d:"Jan 5–11",t:"This Is My Work and My Glory",s:"Moses 1; Abraham 3"},
+  {w:3,d:"Jan 12–18",t:"In the Beginning God Created the Heaven and the Earth",s:"Genesis 1–2; Moses 2–3; Abraham 4–5"},
+  {w:4,d:"Jan 19–25",t:"The Fall of Adam and Eve",s:"Genesis 3–4; Moses 4–5"},
+  {w:5,d:"Jan 26 – Feb 1",t:"Teach These Things Freely unto Your Children",s:"Genesis 5; Moses 6"},
+  {w:6,d:"Feb 2–8",t:"The Lord Called His People Zion",s:"Moses 7"},
+  {w:7,d:"Feb 9–15",t:"Noah Found Grace in the Eyes of the Lord",s:"Genesis 6–11; Moses 8"},
+  {w:8,d:"Feb 16–22",t:"I Will Make of Thee a Great Nation",s:"Genesis 12–17; Abraham 1–2"},
+  {w:9,d:"Feb 23 – Mar 1",t:"Is Any Thing Too Hard for the Lord?",s:"Genesis 18–23"},
+  {w:10,d:"Mar 2–8",t:"God Will Provide Himself a Lamb",s:"Genesis 24–33"},
+  {w:11,d:"Mar 9–15",t:"The Lord Was with Joseph",s:"Genesis 37–41"},
+  {w:12,d:"Mar 16–22",t:"God Meant It unto Good",s:"Genesis 42–50"},
+  {w:13,d:"Mar 23–29",t:"I Have Seen the Affliction of My People",s:"Exodus 1–6"},
+  {w:14,d:"Mar 30 – Apr 5",t:"He Is Not Here, for He Is Risen",s:"Easter"},
+  {w:15,d:"Apr 6–12",t:"Let My People Go",s:"Exodus 7–13"},
+  {w:16,d:"Apr 13–19",t:"The Lord Shall Fight for You",s:"Exodus 14–18"},
+  {w:17,d:"Apr 20–26",t:"All That the Lord Hath Spoken We Will Do",s:"Exodus 19–20; 24; 31–34"},
+  {w:18,d:"Apr 27 – May 3",t:"Holiness to the Lord",s:"Exodus 35–40; Leviticus 1; 4; 16; 19"},
+  {w:19,d:"May 4–10",t:"Look to God and Live",s:"Numbers 11–14; 20–24; 27"},
+  {w:20,d:"May 11–17",t:"Beware Lest Thou Forget the Lord",s:"Deuteronomy 6–8; 15; 18; 29–30; 34"},
+  {w:21,d:"May 18–24",t:"Be Strong and of a Good Courage",s:"Joshua 1–8; 23–24"},
+  {w:22,d:"May 25–31",t:"The Lord Raised Up Judges",s:"Judges 2–4; 6–8; 13–16"},
+  {w:23,d:"Jun 1–7",t:"Thy God Shall Be My God",s:"Ruth; 1 Samuel 1–7"},
+  {w:24,d:"Jun 8–14",t:"The Lord Looketh on the Heart",s:"1 Samuel 8–10; 13; 15–16"},
+  {w:25,d:"Jun 15–21",t:"The Lord Saveth Not with Sword and Spear",s:"1 Samuel 17–18; 24–26; 2 Samuel 5–7"},
+  {w:26,d:"Jun 22–28",t:"Create in Me a Clean Heart",s:"2 Samuel 11–12; 1 Kings 3; 6–9; 11"},
+  {w:27,d:"Jun 29 – Jul 5",t:"The Lord, He Is the God",s:"1 Kings 12–13; 17–22"},
+  {w:28,d:"Jul 6–12",t:"Are There Not Here a Prophet of the Lord?",s:"2 Kings 2–7"},
+  {w:29,d:"Jul 13–19",t:"And the Lord Was Gracious unto Them",s:"2 Kings 16–25"},
+  {w:30,d:"Jul 20–26",t:"The Lord Is Good; His Mercy Is Everlasting",s:"2 Chronicles 14–20; 26; 30"},
+  {w:31,d:"Jul 27 – Aug 2",t:"The Hand of Our God Is upon All Them for Good",s:"Ezra 1; 3–7; Nehemiah 2; 4–6; 8"},
+  {w:32,d:"Aug 3–9",t:"Who Knoweth Whether Thou Art Come for Such a Time",s:"Esther"},
+  {w:33,d:"Aug 10–16",t:"I Know That My Redeemer Liveth",s:"Job 1–3; 12–14; 19; 21–24; 38–40; 42"},
+  {w:34,d:"Aug 17–23",t:"The Lord Is My Shepherd",s:"Psalms 1–2; 8; 19–33; 40; 46"},
+  {w:35,d:"Aug 24–30",t:"Have Mercy upon Me, O God",s:"Psalms 49–51; 61–66; 69–72; 77–78; 85–86"},
+  {w:36,d:"Aug 31 – Sep 6",t:"Let Every Thing That Hath Breath Praise the Lord",s:"Psalms 102–3; 110; 116–19; 127–28; 135–39; 146–50"},
+  {w:37,d:"Sep 7–13",t:"Trust in the Lord with All Thine Heart",s:"Proverbs 1–4; 15–16; 22; 31; Ecclesiastes 1–3; 11–12"},
+  {w:38,d:"Sep 14–20",t:"Come Now, and Let Us Reason Together",s:"Isaiah 1–12"},
+  {w:39,d:"Sep 21–27",t:"The Lord Will Do Great Things",s:"Isaiah 13–14; 22; 24–30; 35"},
+  {w:40,d:"Sep 28 – Oct 4",t:"Comfort Ye My People",s:"Isaiah 40–49"},
+  {w:41,d:"Oct 5–11",t:"He Hath Borne Our Griefs",s:"Isaiah 50–57"},
+  {w:42,d:"Oct 12–18",t:"Arise, Shine; for Thy Light Is Come",s:"Isaiah 58–66"},
+  {w:43,d:"Oct 19–25",t:"Before I Formed Thee I Knew Thee",s:"Jeremiah 1–3; 7; 16–18; 20"},
+  {w:44,d:"Oct 26 – Nov 1",t:"I Will Put My Law in Their Inward Parts",s:"Jeremiah 31–33; 36–38; Lamentations 1; 3"},
+  {w:45,d:"Nov 2–8",t:"I Will Put My Spirit within You",s:"Ezekiel 1–3; 33–34; 36–37; 47"},
+  {w:46,d:"Nov 9–15",t:"God Is Able to Deliver",s:"Daniel 1–7"},
+  {w:47,d:"Nov 16–22",t:"I Will Betroth Thee unto Me in Righteousness",s:"Hosea 1–6; 10–14; Joel"},
+  {w:48,d:"Nov 23–29",t:"Prepare to Meet Thy God",s:"Amos; Obadiah; Jonah"},
+  {w:49,d:"Nov 30 – Dec 6",t:"What Doth the Lord Require of Thee?",s:"Micah; Nahum; Habakkuk; Zephaniah"},
+  {w:50,d:"Dec 7–13",t:"Holiness unto the Lord",s:"Haggai 1–2; Zechariah 1–4; 7–14"},
+  {w:51,d:"Dec 14–20",t:"I Will Send My Messenger",s:"Malachi"},
+  {w:52,d:"Dec 21–27",t:"Christmas",s:"Christmas"},
+];
+
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const TAGS = ['Faith','Repentance','Baptism','Holy Ghost','Covenant','Priesthood','Temples','Family','Service','Revelation','Atonement','Obedience','Love','Prayer','Creation','Prophets'];
+const MOODS = ['🙏','😊','📖','💡','🕊️','🌿'];
+const FIELDS = ['sundayLesson','personalReflection','promptings','scriptures','prayerTopics','gratitude','applicationGoal','familyDiscussion'];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let state = {
+  theme: 'light',
+  view: 'today',
+  selectedDate: new Date(),
+  entries: {},
+  weeklyNotes: {},
+  userName: '',
+  familyMembers: [],
+  goals: [],
+};
+
+// ─── STORAGE ─────────────────────────────────────────────────────────────────
+function load(key, fallback) {
+  try { const v = localStorage.getItem('gsj-' + key); return v ? JSON.parse(v) : fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem('gsj-' + key, JSON.stringify(value)); } catch(e) { console.error(e); }
+}
+function loadState() {
+  state.entries = load('entries', {});
+  state.weeklyNotes = load('weeklyNotes', {});
+  state.userName = load('userName', '');
+  state.familyMembers = load('familyMembers', []);
+  state.goals = load('goals', []);
+  state.theme = load('theme', 'light');
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function fmtKey(d) { const x = new Date(d); return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`; }
+function fmtDisplay(d) { const x = new Date(d); return `${MONTHS[x.getMonth()]} ${x.getDate()}, ${x.getFullYear()}`; }
+function dayName(d) { return DAYS[new Date(d).getDay()]; }
+function weekIdx(d) {
+  const x = new Date(d), start = new Date(2025, 11, 29);
+  return Math.max(0, Math.min(51, Math.floor((x - start) / (7*24*60*60*1000))));
+}
+function getEntry(key) {
+  return state.entries[key] || {sundayLesson:'',personalReflection:'',promptings:'',scriptures:'',prayerTopics:'',gratitude:'',applicationGoal:'',familyDiscussion:'',tags:[],mood:''};
+}
+function saveField(key, field, value) {
+  const entry = getEntry(key);
+  entry[field] = value;
+  state.entries[key] = entry;
+  save('entries', state.entries);
+}
+function weekEntryCount(wi) {
+  const start = new Date(2025,11,29); start.setDate(start.getDate() + wi*7);
+  let c = 0;
+  for (let i=0;i<7;i++) { const d=new Date(start); d.setDate(d.getDate()+i); const k=fmtKey(d);
+    const e=state.entries[k]; if(e && Object.values(e).some(v=>v&&(typeof v==='string'?v.length>0:Array.isArray(v)&&v.length>0))) c++;
+  } return c;
+}
+function goDay(offset) { const d=new Date(state.selectedDate); d.setDate(d.getDate()+offset); state.selectedDate=d; render(); }
+function toast(msg) {
+  const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2500);
+}
+
+// ─── THEME ───────────────────────────────────────────────────────────────────
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('themeBtn').textContent = state.theme === 'light' ? '☀' : '☾';
+}
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  save('theme', state.theme); applyTheme();
+}
+
+// ─── SIDEBAR ─────────────────────────────────────────────────────────────────
+function toggleSidebar() {
+  const sb=document.getElementById('sidebar'), ov=document.getElementById('sidebarOverlay');
+  sb.classList.toggle('open'); ov.classList.toggle('show');
+}
+
+// ─── SEARCH ──────────────────────────────────────────────────────────────────
+function toggleSearch() {
+  const bar=document.getElementById('searchBar');
+  bar.style.display = bar.style.display==='none'?'block':'none';
+  if(bar.style.display==='block') document.getElementById('searchInput').focus();
+}
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const res = document.getElementById('searchResults');
+  if(q.length<3){res.innerHTML='';return;}
+  const matches = Object.entries(state.entries).filter(([k,e])=>{
+    return Object.values(e).filter(v=>typeof v==='string').join(' ').toLowerCase().includes(q);
+  }).slice(0,8);
+  res.innerHTML = matches.map(([k,e])=>{
+    const preview = (e.personalReflection||e.sundayLesson||'').slice(0,60);
+    return `<div onclick="state.selectedDate=new Date('${k}T12:00:00');state.view='today';document.getElementById('searchBar').style.display='none';document.getElementById('searchInput').value='';render()" style="padding:8px 12px;cursor:pointer;border-radius:6px;font-size:14px" onmouseover="this.style.background='var(--surface-alt)'" onmouseout="this.style.background='transparent'"><span class="font-ui" style="color:var(--hl);font-size:12px">${k}</span><span style="color:var(--text-sec);margin-left:8px;font-size:13px">${preview}…</span></div>`;
+  }).join('');
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function render() {
+  const main = document.getElementById('mainContent');
+  const today = new Date();
+  const dateKey = fmtKey(state.selectedDate);
+  const wi = weekIdx(state.selectedDate);
+  const week = CFM[wi];
+  const isSun = new Date(state.selectedDate).getDay() === 0;
+  const entry = getEntry(dateKey);
+
+  // Update header
+  document.getElementById('headerTitle').textContent = state.userName ? `${state.userName}'s Gospel Journal` : 'Gospel Study Journal';
+
+  // Render nav tabs
+  document.getElementById('navTabs').innerHTML = ['today:Journal','week:Week','curriculum:Curriculum','settings:Settings'].map(x=>{
+    const [k,l]=x.split(':');
+    return `<button class="nav-btn ${state.view===k?'active':''}" onclick="state.view='${k}';render()">${l}</button>`;
+  }).join('');
+
+  // Render sidebar nav
+  document.getElementById('sidebarNav').innerHTML = [
+    {k:'today',l:"Today's Journal",i:'✏️'},{k:'week',l:'Weekly View',i:'📅'},{k:'curriculum',l:'CFM Curriculum',i:'📖'},{k:'settings',l:'Settings',i:'⚙️'}
+  ].map(x=>`<button onclick="state.view='${x.k}';toggleSidebar();render()" style="display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:${state.view===x.k?'var(--hl-light)':'transparent'};border:none;border-radius:8px;color:${state.view===x.k?'var(--hl)':'var(--text-sec)'};cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;margin-bottom:4px">${x.i} ${x.l}</button>`).join('');
+
+  // ═══ TODAY VIEW ═══
+  if (state.view === 'today') {
+    const todayKey = fmtKey(today);
+    const isToday = dateKey === todayKey;
+    main.innerHTML = `<div class="fade-in">
+      <!-- Date nav -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <button class="icon-btn" onclick="goDay(-1)">‹</button>
+        <div style="text-align:center">
+          <div class="font-display" style="font-size:26px;font-weight:500;color:${isSun?'var(--sunday)':'var(--text)'}">${dayName(state.selectedDate)}</div>
+          <div class="font-ui" style="font-size:13px;color:var(--text-sec)">${fmtDisplay(state.selectedDate)}</div>
+          <div class="font-ui" style="font-size:12px;color:var(--hl);margin-top:4px;background:var(--hl-light);display:inline-block;padding:2px 10px;border-radius:10px">
+            Week ${week.w}: ${week.s}
+          </div>
+        </div>
+        <button class="icon-btn" onclick="goDay(1)">›</button>
+      </div>
+      ${!isToday ? `<div style="text-align:center;margin-bottom:16px"><button onclick="state.selectedDate=new Date();render()" style="background:none;border:1px solid var(--border);border-radius:20px;padding:5px 16px;font-size:12px;color:var(--text-sec);cursor:pointer;font-family:'DM Sans',sans-serif">← Return to today</button></div>` : ''}
+
+      <!-- Mood -->
+      <div class="card" style="text-align:center">
+        <div class="label">How is your spirit today?</div>
+        <div style="display:flex;justify-content:center;gap:10px;margin-top:6px">
+          ${MOODS.map(m=>`<button class="mood-btn ${entry.mood===m?'selected':''}" onclick="saveField('${dateKey}','mood',getEntry('${dateKey}').mood==='${m}'?'':'${m}');render()">${m}</button>`).join('')}
+        </div>
+      </div>
+
+      <!-- Sunday lesson -->
+      <div class="card ${isSun?'sunday-card':''}">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          ${isSun?'<span style="color:var(--sunday)">★</span>':''}
+          <div class="label" style="color:${isSun?'var(--sunday)':'var(--text-mut)'}">
+            ${isSun?"Today's Sunday Lesson":"Sunday Lesson Notes"}
+          </div>
+        </div>
+        <div class="font-display" style="font-size:18px;font-weight:500;color:var(--accent);margin-bottom:8px">"${week.t}"</div>
+        <textarea class="journal-ta" id="f-sundayLesson" placeholder="What was discussed in class? What stood out to you?" oninput="saveField('${dateKey}','sundayLesson',this.value)">${entry.sundayLesson}</textarea>
+      </div>
+
+      <!-- Personal reflection -->
+      <div class="card">
+        <div class="label">Personal Reflection</div>
+        <textarea class="journal-ta" id="f-personalReflection" placeholder="What are you learning in your personal study today?" oninput="saveField('${dateKey}','personalReflection',this.value)">${entry.personalReflection}</textarea>
+      </div>
+
+      <!-- Promptings -->
+      <div class="card prompt-card">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <span style="color:var(--hl)">✦</span>
+          <div class="label" style="color:var(--hl)">Promptings from the Spirit</div>
+        </div>
+        <textarea class="journal-ta" id="f-promptings" placeholder="Record impressions, thoughts, and promptings as they come…" style="font-style:italic" oninput="saveField('${dateKey}','promptings',this.value)">${entry.promptings}</textarea>
+      </div>
+
+      <!-- Scripture -->
+      <div class="card">
+        <div class="label">Scripture Focus</div>
+        <textarea class="journal-ta" id="f-scriptures" placeholder="Write down a verse or passage that speaks to you today…" oninput="saveField('${dateKey}','scriptures',this.value)">${entry.scriptures}</textarea>
+      </div>
+
+      <!-- Application -->
+      <div class="card">
+        <div class="label">How I Will Apply This Today</div>
+        <textarea class="journal-ta" id="f-applicationGoal" placeholder="One thing I can do today to live what I'm learning…" style="min-height:56px" oninput="saveField('${dateKey}','applicationGoal',this.value)">${entry.applicationGoal}</textarea>
+      </div>
+
+      <!-- Prayer & Gratitude -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="label">🙏 Prayer Topics</div>
+          <textarea class="journal-ta" id="f-prayerTopics" placeholder="What to pray about…" style="min-height:56px" oninput="saveField('${dateKey}','prayerTopics',this.value)">${entry.prayerTopics}</textarea>
+        </div>
+        <div class="card">
+          <div class="label">Gratitude</div>
+          <textarea class="journal-ta" id="f-gratitude" placeholder="I'm grateful for…" style="min-height:56px" oninput="saveField('${dateKey}','gratitude',this.value)">${entry.gratitude}</textarea>
+        </div>
+      </div>
+
+      <!-- Family -->
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px">
+          <span>♥</span>
+          <div class="label">Family Discussion</div>
+        </div>
+        <textarea class="journal-ta" id="f-familyDiscussion" placeholder="Ideas to discuss with family, lessons for children, FHE ideas…" oninput="saveField('${dateKey}','familyDiscussion',this.value)">${entry.familyDiscussion}</textarea>
+      </div>
+
+      <!-- Tags -->
+      <div style="padding:12px 0 40px">
+        <div class="label">Tags</div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px">
+          ${TAGS.map(tag=>{
+            const active = (entry.tags||[]).includes(tag);
+            return `<span class="tag ${active?'active':''}" onclick="toggleTag('${dateKey}','${tag}')">${tag}</span>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // ═══ WEEK VIEW ═══
+  else if (state.view === 'week') {
+    const start = new Date(2025,11,29); start.setDate(start.getDate()+wi*7);
+    let dayCards = '';
+    for(let i=0;i<7;i++){
+      const d=new Date(start); d.setDate(d.getDate()+i);
+      const k=fmtKey(d), e=state.entries[k], dSun=d.getDay()===0;
+      const has=e&&Object.values(e).some(v=>v&&(typeof v==='string'?v.length>0:Array.isArray(v)&&v.length>0));
+      const preview = has&&e.personalReflection ? `<div style="margin-top:8px;font-size:14px;color:var(--text-sec);line-height:1.6;font-style:italic">${e.personalReflection.slice(0,120)}${e.personalReflection.length>120?'…':''}</div>` : '';
+      const moodBadge = e&&e.mood ? `<span style="margin-top:6px;display:inline-block">${e.mood}</span>` : '';
+      dayCards += `<div class="card ${dSun?'sunday-card':''}" style="cursor:pointer" onclick="state.selectedDate=new Date('${fmtKey(d)}T12:00:00');state.view='today';render()">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div><span class="font-display" style="font-size:17px;font-weight:500;color:${dSun?'var(--sunday)':'var(--text)'}">${dayName(d)}</span><span class="font-ui" style="font-size:12px;color:var(--text-mut);margin-left:8px">${fmtDisplay(d)}</span></div>
+          ${has?'<span class="font-ui" style="color:var(--hl);font-size:12px">✏️ Written</span>':'<span class="font-ui" style="color:var(--text-mut);font-size:12px">Tap to write</span>'}
+        </div>${preview}${moodBadge}
+      </div>`;
+    }
+    main.innerHTML = `<div class="fade-in">
+      <div style="text-align:center;margin-bottom:24px">
+        <div class="font-display" style="font-size:24px;font-weight:500">Week ${week.w}</div>
+        <div class="font-ui" style="color:var(--text-sec);font-size:13px">${week.d} — ${week.s}</div>
+        <div class="font-display" style="color:var(--hl);font-size:16px;font-style:italic;margin-top:6px">"${week.t}"</div>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="label">Weekly Overview &amp; Goals</div>
+        <textarea class="journal-ta" placeholder="What do you hope to learn and apply this week?" oninput="state.weeklyNotes['week-${week.w}']=this.value;save('weeklyNotes',state.weeklyNotes)">${state.weeklyNotes['week-'+week.w]||''}</textarea>
+      </div>
+      ${dayCards}
+      <div style="display:flex;justify-content:space-between;margin-top:20px">
+        <button class="icon-btn" style="width:auto;border-radius:8px;padding:8px 16px;display:flex;align-items:center;gap:6px" onclick="state.selectedDate=new Date(state.selectedDate);state.selectedDate.setDate(state.selectedDate.getDate()-7);render()">‹ Prev Week</button>
+        <button class="icon-btn" style="width:auto;border-radius:8px;padding:8px 16px;display:flex;align-items:center;gap:6px" onclick="state.selectedDate=new Date(state.selectedDate);state.selectedDate.setDate(state.selectedDate.getDate()+7);render()">Next Week ›</button>
+      </div>
+    </div>`;
+  }
+
+  // ═══ CURRICULUM VIEW ═══
+  else if (state.view === 'curriculum') {
+    const todayWi = weekIdx(today);
+    const rows = CFM.map((w,idx)=>{
+      const count = weekEntryCount(idx);
+      const isCur = idx===todayWi;
+      return `<div class="week-row ${isCur?'current':''}" onclick="var s=new Date(2025,11,29);s.setDate(s.getDate()+${idx}*7);state.selectedDate=s;state.view='week';render()">
+        <div class="font-ui" style="width:32px;font-size:12px;color:var(--text-mut);font-weight:500;flex-shrink:0">${w.w}</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${w.t}</div>
+          <div class="font-ui" style="font-size:12px;color:var(--text-sec)">${w.d} — ${w.s}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          ${count>0?`<span class="font-ui" style="font-size:11px;background:var(--hl-light);color:var(--hl);padding:2px 8px;border-radius:10px">${count}/7</span>`:''}
+          ${isCur?'<span class="font-ui" style="font-size:10px;background:var(--hl);color:#fff;padding:2px 8px;border-radius:10px;font-weight:500">NOW</span>':''}
+          <span style="color:var(--text-mut)">›</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    main.innerHTML = `<div class="fade-in">
+      <div style="text-align:center;margin-bottom:24px">
+        <div class="font-display" style="font-size:24px;font-weight:500">Come, Follow Me 2026</div>
+        <div class="font-ui" style="color:var(--text-sec);font-size:13px">Old Testament Study Schedule</div>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <div class="label">Official Resources</div>
+        <a href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026?lang=eng" target="_blank" class="res-link">🔗 2026 CFM Manual — Old Testament</a>
+        <a href="https://www.churchofjesuschrist.org/study/come-follow-me?lang=eng" target="_blank" class="res-link">🔗 Come, Follow Me Hub</a>
+        <a href="https://www.churchofjesuschrist.org/study?lang=eng&platform=web" target="_blank" class="res-link">🔗 Gospel Library — Talks &amp; Scriptures</a>
+        <a href="https://www.churchofjesuschrist.org/study/video/insights-from-the-apostles?lang=eng" target="_blank" class="res-link">🔗 Insights from the Apostles</a>
+        <a href="https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026/004-old-testament-overview?lang=eng" target="_blank" class="res-link">🔗 Old Testament Overview Chart</a>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">${rows}</div>
+    </div>`;
+  }
+
+  // ═══ SETTINGS VIEW ═══
+  else if (state.view === 'settings') {
+    const famHtml = state.familyMembers.map((m,i)=>`<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+      <input type="text" value="${m}" placeholder="Name" oninput="state.familyMembers[${i}]=this.value;save('familyMembers',state.familyMembers)" style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:14px">
+      <button class="icon-btn" style="width:32px;height:32px;flex-shrink:0" onclick="state.familyMembers.splice(${i},1);save('familyMembers',state.familyMembers);render()">✕</button>
+    </div>`).join('');
+
+    const goalsHtml = state.goals.map((g,i)=>`<div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+      <input type="text" value="${g}" placeholder="e.g., Read 15 min daily" oninput="state.goals[${i}]=this.value;save('goals',state.goals)" style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:14px">
+      <button class="icon-btn" style="width:32px;height:32px;flex-shrink:0" onclick="state.goals.splice(${i},1);save('goals',state.goals);render()">✕</button>
+    </div>`).join('');
+
+    const entryCount = Object.keys(state.entries).length;
+    const promptCount = Object.values(state.entries).filter(e=>e.promptings&&e.promptings.length>0).length;
+    const topicCount = new Set(Object.values(state.entries).flatMap(e=>e.tags||[])).size;
+
+    main.innerHTML = `<div class="fade-in">
+      <div class="font-display" style="font-size:24px;font-weight:500;margin-bottom:24px;text-align:center">Customize Your Journal</div>
+
+      <!-- Name -->
+      <div class="card">
+        <div class="label">Your Name</div>
+        <input type="text" placeholder="Enter your name…" value="${state.userName}" oninput="state.userName=this.value;save('userName',this.value);document.getElementById('headerTitle').textContent=this.value?this.value+'\\'s Gospel Journal':'Gospel Study Journal'" style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-size:15px">
+      </div>
+
+      <!-- Family -->
+      <div class="card">
+        <div class="label">Family Members</div>
+        ${famHtml}
+        <button onclick="state.familyMembers.push('');save('familyMembers',state.familyMembers);render()" style="display:flex;align-items:center;gap:6px;background:none;border:1px dashed var(--border);border-radius:8px;padding:8px 14px;color:var(--text-sec);cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;width:100%;justify-content:center">+ Add Family Member</button>
+      </div>
+
+      <!-- Goals -->
+      <div class="card">
+        <div class="label">Study Goals</div>
+        ${goalsHtml}
+        <button onclick="state.goals.push('');save('goals',state.goals);render()" style="display:flex;align-items:center;gap:6px;background:none;border:1px dashed var(--border);border-radius:8px;padding:8px 14px;color:var(--text-sec);cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;width:100%;justify-content:center">+ Add Goal</button>
+      </div>
+
+      <!-- Theme -->
+      <div class="card">
+        <div class="label">Appearance</div>
+        <div style="display:flex;gap:12px;margin-top:8px">
+          <button onclick="state.theme='light';save('theme','light');applyTheme();render()" style="flex:1;padding:14px 20px;border-radius:10px;border:2px solid ${state.theme==='light'?'var(--hl)':'var(--border)'};background:#FAF8F5;color:#2C2418;cursor:pointer;font-size:14px;font-family:'Cormorant Garamond',serif;font-weight:500">☀ Light</button>
+          <button onclick="state.theme='dark';save('theme','dark');applyTheme();render()" style="flex:1;padding:14px 20px;border-radius:10px;border:2px solid ${state.theme==='dark'?'var(--hl)':'var(--border)'};background:#1A1814;color:#E8E0D4;cursor:pointer;font-size:14px;font-family:'Cormorant Garamond',serif;font-weight:500">☾ Dark</button>
+        </div>
+      </div>
+
+      <!-- Hosting info -->
+      <div class="card" style="border:1px dashed var(--hl);background:var(--hl-light)">
+        <div class="label" style="color:var(--hl)">Sharing This Journal</div>
+        <p style="font-size:14px;color:var(--text-sec);line-height:1.6;margin-top:8px">
+          This is a standalone page. To share it with others, host this HTML file on any free service:
+        </p>
+        <ul style="font-size:13px;color:var(--text-sec);line-height:1.8;margin:8px 0 0 20px;font-family:'DM Sans',sans-serif">
+          <li><strong>GitHub Pages</strong> — free, push to a repo and enable Pages</li>
+          <li><strong>Netlify</strong> — drag &amp; drop this file at netlify.com/drop</li>
+          <li><strong>Vercel</strong> — deploy in seconds at vercel.com</li>
+        </ul>
+        <p style="font-size:13px;color:var(--text-sec);line-height:1.6;margin-top:8px">
+          Each person who visits gets their own private journal saved in their browser. Nothing is shared between users.
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div class="card" style="text-align:center">
+        <div class="label">Your Journal Stats</div>
+        <div style="display:flex;justify-content:center;gap:32px;margin-top:8px">
+          <div><div class="font-display" style="font-size:32px;font-weight:500;color:var(--hl)">${entryCount}</div><div class="font-ui" style="font-size:12px;color:var(--text-sec)">Entries</div></div>
+          <div><div class="font-display" style="font-size:32px;font-weight:500;color:var(--hl)">${promptCount}</div><div class="font-ui" style="font-size:12px;color:var(--text-sec)">Promptings</div></div>
+          <div><div class="font-display" style="font-size:32px;font-weight:500;color:var(--hl)">${topicCount}</div><div class="font-ui" style="font-size:12px;color:var(--text-sec)">Topics</div></div>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+// ─── TAG TOGGLE ──────────────────────────────────────────────────────────────
+function toggleTag(dateKey, tag) {
+  const entry = getEntry(dateKey);
+  const tags = entry.tags || [];
+  if (tags.includes(tag)) entry.tags = tags.filter(t => t !== tag);
+  else entry.tags = [...tags, tag];
+  state.entries[dateKey] = entry;
+  save('entries', state.entries);
+  render();
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+loadState();
+applyTheme();
+render();
+</script>
+</body>
+</html>
